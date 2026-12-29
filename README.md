@@ -87,6 +87,14 @@ adb shell "getprop ro.boot.vbmeta.digest"
 
 重启后再确认：`getprop` 与 `/proc/bootconfig` 必须继续一致。
 
+也可以直接用脚本（默认 dry-run，`--apply` 才写入并立即 resetprop）：
+
+```bash
+adb push scripts/fix-vbh-boot-hash.sh /data/local/tmp/fix-vbh-boot-hash.sh
+adb shell "su -c 'sh /data/local/tmp/fix-vbh-boot-hash.sh'"
+adb shell "su -c 'sh /data/local/tmp/fix-vbh-boot-hash.sh --apply'"
+```
+
 > 若没有安装这类模块：PABL NO_AVB 会在 `VERIFICATION_DISABLED` 时只写 `verifiedbootstate/keymaster`，
 > 此时 `ro.boot.vbmeta.digest` 可能来自 PABL 沿用的 StockABL bootconfig；同样以 `/proc/bootconfig` 为准先比对。
 > 不要盲目套用其他机型的 digest。
@@ -204,6 +212,13 @@ adb shell "su -c 'cat /data/adb/modules/zygisksu/module.prop; /data/adb/ksu/bin/
   ```
 - SukiSU Nova → 超级用户 → 目标检测 App → App Profile 改为“自定义”：关闭超级用户、临时 Root、卸载模块，
   强制停止后重测（解决 `Zygisk Detected(5)`）。
+
+以上配置与清理可一键执行（幂等，不改分区）：
+
+```bash
+adb push scripts/harden-zygisk.sh /data/local/tmp/harden-zygisk.sh
+adb shell "su -c 'sh /data/local/tmp/harden-zygisk.sh'"
+```
 
 ## 5. 恢复备份后应用闪退（外部存储 UID 错位）
 
