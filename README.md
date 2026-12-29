@@ -99,6 +99,25 @@ adb shell "su -c 'sh /data/local/tmp/fix-vbh-boot-hash.sh --apply'"
 > 此时 `ro.boot.vbmeta.digest` 可能来自 PABL 沿用的 StockABL bootconfig；同样以 `/proc/bootconfig` 为准先比对。
 > 不要盲目套用其他机型的 digest。
 
+### 2.1 关闭开机屏显日志（PABL-FB）
+
+PABL-FB 的 `misc+0x1000` 配置块（`PABL` 魔数，32 字节，末尾 CRC32）中：
+
+- `+0x08 DisableScreenLog`：**0=启用屏显日志，1=禁用**（注意语义，别把 0 当关闭）
+- `+0x09 RecordEarlyKlog`：0=关，1=开
+- `+0x06 PrimaryBootEsp`：2=直接启动 Android
+
+官方改法（进入 PABL-FB fastboot 模式后）：
+
+```bash
+fastboot oem toggle-log-display 1      # 1 = 禁用屏显日志
+fastboot oem record-early-klog 0
+fastboot oem set-primary-boot android
+```
+
+也可在 Android root 下用 `scripts/pabl_misc_cfg_tool.py` 修改从 `misc` 拉出的 16KB 头部：先备份，校验魔数与 CRC，
+只改对应字节并重算 CRC，再只写回 LBA1（4096 B），写后核对 sha256。不要手改 CRC。
+
 ## 3. 升级 SukiSU Nova 到 v3.0.1（UAPI 7）
 
 ZygiskNext 1.5.3-904 的安装脚本要求 **KernelSU UAPI ≥ 7**。SukiSU Nova v3.0.0（35000-6）是 UAPI 6，
