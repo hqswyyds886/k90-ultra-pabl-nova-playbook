@@ -1,0 +1,25 @@
+# local / secrets
+.env
+*.key
+*.pem
+*.jks
+*.keystore
+ghconfig/
+.ghconfig/
+.DS_Store
+Thumbs.db
+
+# device backups / binaries (never commit)
+*.img
+*.bin
+*.tar
+*.tar.gz
+*.tar.zst
+*.zip
+*.apk
+*.ko
+*.log
+*.png
+*.jpg
+*.jpeg
+*.webp
