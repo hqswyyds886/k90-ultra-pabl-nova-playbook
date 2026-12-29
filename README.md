@@ -60,8 +60,8 @@ adb shell "su -c 'grep -E \"vbmeta.digest|verifiedbootstate|veritymode\" /proc/b
 
 ### 现象
 
-- `getprop ro.boot.vbmeta.digest` = 旧值（例如 `f6cab968…`）
-- `/proc/bootconfig` 与 PABL FBLOG 的 `VbhSha256` = 当前链值（例如 `3d85bcbe…`）
+- `getprop ro.boot.vbmeta.digest` = 旧值（形如 `<OLD_VBH_HEX>`）
+- `/proc/bootconfig` 与 PABL FBLOG 的 `VbhSha256` = 当前链值（形如 `<CURRENT_VBH_HEX>`）
 - 春秋/Maple 报 Bootloader 或 TEE 不一致。
 
 ### 根因（实测）
